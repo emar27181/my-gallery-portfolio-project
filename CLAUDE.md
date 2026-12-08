@@ -217,3 +217,7 @@
 - 差分・秘密・個人情報・素材公開権限を確認し、関連軽量検証と既存必須安全検査を実施。未検証は明記。完了内容・残作業・再開手順・検証結果をコミット本文/PR/引き継ぎに記録し、リモートSHAを照合する。
 - 再開時は最新リモート・既存PR・保存済み成果物を確認する。force push、他者の変更上書き、不要なCI/外部ビルドは禁止。本番リリース・公開権限の既存承認条件は変更しない。
 - 共通正本：emar27181/web-pattern-lab の docs/RULES.md「作業中断に備えたチェックポイント保存」。
+
+
+## リモートCIの実行制限（2026-12-08）
+共通正本: [WebPatternLab docs/RULES.md](https://github.com/emar27181/web-pattern-lab/blob/develop/docs/RULES.md)。ローカル・AI実行環境で関連検証を行い、GitHub Actionsの重い検査はmain向け非DraftリリースPRのみに限定する。develop/featureのpush・開発PR・確認専用Draftでは実行しない。Ready for review後、最新head SHAの必須ジョブが実際にsuccessになったことを確認してからmainへマージする（skipped/cancelledは合格ではない）。必須安全ゲート・明示承認されたデプロイ処理は維持し、テスト自体を削除しない。未検証は明記する。
