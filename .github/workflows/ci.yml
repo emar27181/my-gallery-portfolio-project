@@ -1,9 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -11,6 +11,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.event.pull_request.draft == false && github.event.action != 'converted_to_draft'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
