@@ -630,6 +630,176 @@ export const images: ImageData[] = [
     videoId: 'geEyOgN0SxU'
   },
 
+  // 追加アプリアイコン（既存公開プロフィールの資産）
+  {
+    "id": "logo:hit-flow",
+    "type": "image",
+    "src": "image_logo_hit-flow.svg",
+    "title": "Hit Flow ロゴ",
+    "alt": "Hit Flow のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://develop.hit-flow.pages.dev/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:md2d",
+    "type": "image",
+    "src": "image_logo_md2d.svg",
+    "title": "MD2D ロゴ",
+    "alt": "MD2D のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://md2d.pages.dev/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:gallery-portfolio",
+    "type": "image",
+    "src": "image_logo_gallery-sign.png",
+    "title": "ギャラリーポートフォリオ ロゴ",
+    "alt": "ギャラリーポートフォリオ のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://emar27181-gallery-portfolio.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:portfolio",
+    "type": "image",
+    "src": "image_logo_portfolio.png",
+    "title": "ポートフォリオ ロゴ",
+    "alt": "ポートフォリオ のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://emar27181-portfolio.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:smoke-atlas",
+    "type": "image",
+    "src": "image_logo_smoke-map-cigarette.svg",
+    "title": "Smoke Atlas ロゴ",
+    "alt": "Smoke Atlas のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://smoke-map.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:window-brain",
+    "type": "image",
+    "src": "image_logo_window-brain.svg",
+    "title": "Window Brain ロゴ",
+    "alt": "Window Brain のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://window-brain.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:pad-atras",
+    "type": "image",
+    "src": "image_logo_pad-atras.svg",
+    "title": "PAD Atras（開発中） ロゴ",
+    "alt": "PAD Atras（開発中） のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://pad-atras.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:lvme",
+    "type": "image",
+    "src": "image_logo_lvme.png",
+    "title": "LVME ロゴ",
+    "alt": "LVME のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://lvme-app.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:board-game-craft",
+    "type": "image",
+    "src": "image_logo_board-game-craft.png",
+    "title": "Board Game Craft ロゴ",
+    "alt": "Board Game Craft のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://board-game-craft.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:card-pocket",
+    "type": "image",
+    "src": "image_logo_card-pocket.svg",
+    "title": "Card Pocket（デモ） ロゴ",
+    "alt": "Card Pocket（デモ） のアプリアイコン",
+    "description": "既存ランチャーのアプリアイコンデザイン。",
+    "link": "https://card-pocket.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:mahjong-yaku-visualizer",
+    "type": "image",
+    "src": "image_logo_mahjong-yaku-visualizer.svg",
+    "title": "麻雀役ビジュアライザー ロゴ",
+    "alt": "麻雀役ビジュアライザー のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://mahjong-yaku-visualizer.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "logo:way-point-map",
+    "type": "image",
+    "src": "image_logo_way-point-map.png",
+    "title": "Way Point Map ロゴ",
+    "alt": "Way Point Map のアプリアイコン",
+    "description": "既存のアプリアイコンデザイン。",
+    "link": "https://way-point-map.netlify.app/",
+    "tags": [
+      "ロゴ",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+
   // Web Sites（試作の展示のため末尾に置く。出典: https://emar27181-portfolio.netlify.app/ の制作物。日付は各リポジトリの最終更新日。
   // poster の画面写真の出典は emar27181/my-homepage-project-Resume の src/assets）
   {
@@ -751,6 +921,201 @@ export const images: ImageData[] = [
     tags: ['サイト', 'オリジナル'],
     date: '2026-01-16',
     type: 'site'
+  },
+
+  // 追加公開作品・デモ（追加日は登録日。Sandboxは開発版）
+  {
+    "id": "site:hit-flow",
+    "type": "site",
+    "title": "Hit Flow",
+    "alt": "ブラウザで遊べるFPS・ミニゲーム。",
+    "url": "https://develop.hit-flow.pages.dev/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:md2d",
+    "type": "site",
+    "title": "MD2D",
+    "alt": "Markdownからスライドを作成しPPTXなどに出力。",
+    "url": "https://md2d.pages.dev/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:gallery-portfolio",
+    "type": "site",
+    "title": "ギャラリーポートフォリオ",
+    "alt": "制作したイラストや動画などをグリッド上に展示しています．",
+    "url": "https://emar27181-gallery-portfolio.netlify.app/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20",
+    "visible": false
+  },
+  {
+    "id": "site:smoke-atlas",
+    "type": "site",
+    "title": "Smoke Atlas",
+    "alt": "指定喫煙所を地図で確認できるWebアプリ。",
+    "url": "https://smoke-map.netlify.app/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:pad-atras",
+    "type": "site",
+    "title": "PAD Atras（開発中）",
+    "alt": "手持ちモンスターを基に編成を支援する非公式ツール。",
+    "url": "https://pad-atras.netlify.app/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:lvme",
+    "type": "site",
+    "title": "LVME",
+    "alt": "生活習慣の記録とキャラクター育成。",
+    "url": "https://lvme-app.netlify.app/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:board-game-craft",
+    "type": "site",
+    "title": "Board Game Craft",
+    "alt": "ボードゲームを制作しブラウザで遊べるツール。",
+    "url": "https://board-game-craft.netlify.app/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-20"
+  },
+  {
+    "id": "site:rail-schematic",
+    "type": "site",
+    "title": "Rail Schematic Lab",
+    "alt": "実駅座標をもとに模式路線図を生成する実験。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/rail-schematic/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "site:element-lab",
+    "type": "site",
+    "title": "Element Lab",
+    "alt": "元素周期表と化学反応を操作できる実験。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/element-lab/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "site:knowledge-atlas-info",
+    "type": "site",
+    "title": "Knowledge Atlas",
+    "alt": "知識の概念グラフを探索するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/knowledge-atlas-info/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-13"
+  },
+  {
+    "id": "site:art-atlas",
+    "type": "site",
+    "title": "Art Atlas",
+    "alt": "美術の相関グラフを探索するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/art-atlas/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-11"
+  },
+  {
+    "id": "site:history-atras",
+    "type": "site",
+    "title": "History Atras",
+    "alt": "歴史の概念・人物・出来事の相関を探索するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/history-atras/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-11"
+  },
+  {
+    "id": "site:language-atlas",
+    "type": "site",
+    "title": "Language Atlas",
+    "alt": "言語の概念グラフを探索するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/language-atlas/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-10"
+  },
+  {
+    "id": "site:it-atlas",
+    "type": "site",
+    "title": "IT Atlas",
+    "alt": "情報科学・通信技術の概念グラフ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/it-atlas/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-10"
+  },
+  {
+    "id": "site:snow-atras",
+    "type": "site",
+    "title": "Snow Atras",
+    "alt": "ゲレンデ形状を共通縮尺で比較するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/snow-atras/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-10"
+  },
+  {
+    "id": "site:game-site-preview",
+    "type": "site",
+    "title": "SRUSA Sandbox",
+    "alt": "架空データでゲームコミュニティの画面を操作するデモ。",
+    "url": "https://develop--sandbox-hub.netlify.app/sandbox/game-site-preview/",
+    "tags": [
+      "サイト",
+      "オリジナル"
+    ],
+    "date": "2026-12-10"
   },
 
   // VALORANT Videos（カスタム順ではデモサイト群の後、最後に表示）

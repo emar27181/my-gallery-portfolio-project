@@ -212,3 +212,10 @@ npm run verify
 - サイトの `url` が `https` で重複しない
 
 画面で確かめるときは `npm run dev` で http://localhost:4321 を開く。
+
+## 7. アプリ展示の追加手順（2026-12-20）
+1. 公開ポートフォリオとWebPatternLabのregistryを確認し、公開先・更新日・概要を照合。非公開情報や個人用データが含まれるものは登録しない。開発URLは開発版と明記し、iframe動作を確認する。
+2. 既存url・作品IDを検索して重複を避ける。既存のvisible:falseは維持。新規サイトに固定idを付ける。dateは確認できた更新日、未確認は追加日として記録する。
+3. 正式PWAアイコンを優先し、既存公開ランチャーの資産を使う場合は区別する。src/assets/gallery/image_logo_* に原本を保存し、画像作品にlinkでサイトURLを紐付ける。SVGはビルド時にPNG化する。サイトカードのアイコンは同じロゴ作品から参照する。
+4. スクリーンショットは実際の操作画面を撮影し、src/assets/sites/ に保存。未取得の場合はposter省略（架空の画像は作らない）。
+5. タグ、表示順、ID重複、iframe遅延起動、ハート・星、iOS・PCのレイアウトを確認。npm run verifyを実行。サーバー反応はdocs/REACTIONS.md参照。

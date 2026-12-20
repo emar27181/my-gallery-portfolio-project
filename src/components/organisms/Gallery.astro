@@ -90,6 +90,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
               {entry.type === "site" ? (
                 <EmbedFrame
                   url={entry.url}
+                  appIcon={entry.appIcon}
                   title={title}
                   activateLabel="操作する"
                   deactivateLabel="操作を終える"
@@ -97,7 +98,9 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
                   expandLabel="大きく見る"
                   poster={img}
                   data-full={full}
-                />
+                >
+                  <ReactionActions workId={entry.workId} />
+                </EmbedFrame>
               ) : entry.type === "video" ? (
                 <VideoEmbed
                   embedUrl={youtubeEmbed(entry.videoId)}
@@ -113,7 +116,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
                 </>
               )}
             </Tile>
-            <ReactionActions workId={entry.workId} variant="tile" />
+            {entry.type !== 'site' && <ReactionActions workId={entry.workId} variant="tile" />}
           </div>
         );
       })
@@ -182,6 +185,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
       width var(--duration-base) var(--easing-standard),
       height var(--duration-base) var(--easing-standard);
   }
+  .gallery__controls :global(button[data-reaction-filter][aria-pressed=true] svg) {fill:currentColor}
   .gallery-item :global(img) {
     transition: opacity var(--duration-fast) var(--easing-standard);
   }
@@ -219,7 +223,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
 
   const entries: Entry[] = [...grid.querySelectorAll<HTMLElement>(".gallery-item")].map((el) => ({
     el,
-    img: el.querySelector("img"),
+    img: el.querySelector("img:not([data-app-icon])"),
     index: Number(el.dataset.index),
     title: el.dataset.title ?? "",
     date: el.dataset.date ?? "",

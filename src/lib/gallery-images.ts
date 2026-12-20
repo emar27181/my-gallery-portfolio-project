@@ -31,6 +31,7 @@ export type GalleryEntry = ImageData & {
   /** image.ts 上の位置（カスタム順） */
   index: number;
   workId: string;
+  appIcon?: string;
   width: number;
   height: number;
   /** 何列ぶんの幅を使うか */
@@ -70,6 +71,15 @@ async function optimize(dir: string, file: string) {
 }
 
 async function prepareImage(image: ImageWork, index: number): Promise<GalleryEntry> {
+  // Standalone app-brand SVGs use the same image card, rasterized locally at build time.
+  if(image.src.endsWith('.svg')){
+    const source=sharp(path.join(process.cwd(),GALLERY_DIR,image.src));
+    const {width,height}=await source.metadata();
+    if(!width||!height)throw Error('Invalid SVG: '+image.src);
+    const data=await source.resize({width:512,height:512,fit:'inside'}).png().toBuffer();
+    const src='data:image/png;base64,'+data.toString('base64');
+    return {...image,index,workId:workId(image),width,height,span:1,thumb:{src,srcset:''},full:src};
+  }
   return { ...image, workId: workId(image), index, span: 1, ...(await optimize(GALLERY_DIR, image.src)) };
 }
 
@@ -107,5 +117,7 @@ function prepare(item: ImageData, index: number): GalleryEntry | Promise<Gallery
 
 export async function getGalleryEntries(): Promise<GalleryEntry[]> {
   const visibleEntries = images.flatMap((item, index) => (item.visible === false ? [] : [prepare(item, index)]));
-  return Promise.all(visibleEntries);
+  const entries=await Promise.all(visibleEntries);
+  const logos=new Map(entries.filter(entry=>entry.type==='image'&&entry.tags.includes('ロゴ')&&entry.link&&entry.thumb).map(entry=>[entry.link!,entry.thumb!.src]));
+  return entries.map(entry=>entry.type==='site'?{...entry,appIcon:logos.get(entry.url)}:entry);
 }

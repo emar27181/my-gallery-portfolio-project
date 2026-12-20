@@ -19,6 +19,7 @@ import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
   url: string;
+  appIcon?: string;
   title: string;
   activateLabel: string;
   deactivateLabel: string;
@@ -28,21 +29,24 @@ interface Props extends HTMLAttributes<"div"> {
   poster?: HTMLAttributes<"img">;
 }
 
-const { url, title, activateLabel, deactivateLabel, openLabel, expandLabel, poster, ...rest } = Astro.props;
+const { url, appIcon, title, activateLabel, deactivateLabel, openLabel, expandLabel, poster, ...rest } = Astro.props;
 ---
 
 <div class="embed" data-embed data-url={url} data-title={title} {...rest}>
   <div class="embed__toolbar">
+    {appIcon && <img class="embed__app-icon is-loaded" data-app-icon src={appIcon} alt="" loading="lazy" />}
     <span class="embed__title">{title}</span>
     <Button size="sm" shape="pill" data-embed-activate>{activateLabel}</Button>
     <Button size="sm" shape="pill" data-embed-deactivate hidden>{deactivateLabel}</Button>
     <LinkButton href={url} external externalMark={false} size="sm" shape="pill" data-embed-open>{openLabel}</LinkButton>
     <IconButton icon="expand" size="sm" label={expandLabel} data-embed-expand />
   </div>
+  <div class="embed__actions"><slot /></div>
   <div class="embed__viewport">
     {poster ? <img class="embed__poster" {...poster} data-embed-poster /> : <span class="embed__placeholder">{title}</span>}
     <iframe
       class="embed__frame"
+      loading="lazy"
       data-src={url}
       title={title}
       tabindex="-1"
@@ -72,6 +76,8 @@ const { url, title, activateLabel, deactivateLabel, openLabel, expandLabel, post
     background-color: var(--color-surface);
     color: var(--color-text);
   }
+  .embed__app-icon {width:var(--icon-size-lg);height:var(--icon-size-lg);object-fit:contain;flex-shrink:0;border-radius:var(--radius-control)}
+  .embed__actions {display:flex;justify-content:flex-end;background:var(--color-surface);padding-inline:var(--space-8);flex-shrink:0}
   .embed__title {
     flex: 1;
     min-width: 0;
@@ -154,9 +160,10 @@ const { url, title, activateLabel, deactivateLabel, openLabel, expandLabel, post
   };
 
   // このページの読み込み（初期表示の画像など）が済んでから、すべての枠のページを読み込み始める
-  const loadAll = () => embeds.forEach(load);
-  if (document.readyState === "complete") loadAll();
-  else window.addEventListener("load", loadAll, { once: true });
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){load(entry.target as HTMLElement);observer.unobserve(entry.target);}
+  },{rootMargin:"300px"});
+  embeds.forEach(embed=>observer.observe(embed));
 
   const setActive = (active: HTMLElement | null) => {
     for (const embed of embeds) {

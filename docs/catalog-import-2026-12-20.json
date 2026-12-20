@@ -1,0 +1,165 @@
+{
+  "profile": "https://github.com/emar27181/emar27181/blob/main/data/projects.json",
+  "sandbox": "https://github.com/emar27181/web-pattern-lab/blob/develop/src/sandbox/registry.ts",
+  "addedSites": [
+    {
+      "id": "site:hit-flow",
+      "url": "https://develop.hit-flow.pages.dev/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:md2d",
+      "url": "https://md2d.pages.dev/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:gallery-portfolio",
+      "url": "https://emar27181-gallery-portfolio.netlify.app/",
+      "visible": false,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:smoke-atlas",
+      "url": "https://smoke-map.netlify.app/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:pad-atras",
+      "url": "https://pad-atras.netlify.app/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:lvme",
+      "url": "https://lvme-app.netlify.app/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:board-game-craft",
+      "url": "https://board-game-craft.netlify.app/",
+      "visible": true,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "site:rail-schematic",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/rail-schematic/",
+      "visible": true,
+      "date": "2026-12-18"
+    },
+    {
+      "id": "site:element-lab",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/element-lab/",
+      "visible": true,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "site:knowledge-atlas-info",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/knowledge-atlas-info/",
+      "visible": true,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "site:art-atlas",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/art-atlas/",
+      "visible": true,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "site:history-atras",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/history-atras/",
+      "visible": true,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "site:language-atlas",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/language-atlas/",
+      "visible": true,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "site:it-atlas",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/it-atlas/",
+      "visible": true,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "site:snow-atras",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/snow-atras/",
+      "visible": true,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "site:game-site-preview",
+      "url": "https://develop--sandbox-hub.netlify.app/sandbox/game-site-preview/",
+      "visible": true,
+      "date": "2026-12-10"
+    }
+  ],
+  "addedLogos": [
+    {
+      "id": "logo:hit-flow",
+      "src": "image_logo_hit-flow.svg",
+      "link": "https://develop.hit-flow.pages.dev/"
+    },
+    {
+      "id": "logo:md2d",
+      "src": "image_logo_md2d.svg",
+      "link": "https://md2d.pages.dev/"
+    },
+    {
+      "id": "logo:gallery-portfolio",
+      "src": "image_logo_gallery-sign.png",
+      "link": "https://emar27181-gallery-portfolio.netlify.app/"
+    },
+    {
+      "id": "logo:portfolio",
+      "src": "image_logo_portfolio.png",
+      "link": "https://emar27181-portfolio.netlify.app/"
+    },
+    {
+      "id": "logo:smoke-atlas",
+      "src": "image_logo_smoke-map-cigarette.svg",
+      "link": "https://smoke-map.netlify.app/"
+    },
+    {
+      "id": "logo:window-brain",
+      "src": "image_logo_window-brain.svg",
+      "link": "https://window-brain.netlify.app/"
+    },
+    {
+      "id": "logo:pad-atras",
+      "src": "image_logo_pad-atras.svg",
+      "link": "https://pad-atras.netlify.app/"
+    },
+    {
+      "id": "logo:lvme",
+      "src": "image_logo_lvme.png",
+      "link": "https://lvme-app.netlify.app/"
+    },
+    {
+      "id": "logo:board-game-craft",
+      "src": "image_logo_board-game-craft.png",
+      "link": "https://board-game-craft.netlify.app/"
+    },
+    {
+      "id": "logo:card-pocket",
+      "src": "image_logo_card-pocket.svg",
+      "link": "https://card-pocket.netlify.app/"
+    },
+    {
+      "id": "logo:mahjong-yaku-visualizer",
+      "src": "image_logo_mahjong-yaku-visualizer.svg",
+      "link": "https://mahjong-yaku-visualizer.netlify.app/"
+    },
+    {
+      "id": "logo:way-point-map",
+      "src": "image_logo_way-point-map.png",
+      "link": "https://way-point-map.netlify.app/"
+    }
+  ],
+  "note": "Public catalog references only. iframe/network verification pending; standalone Phenomena not present on inspected branch."
+}

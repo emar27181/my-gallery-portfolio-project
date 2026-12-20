@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { images } from '../data/image';
+import {workId} from './work-id';
 import {
   DEFAULT_SORT,
   SORT_OPTIONS,
@@ -98,6 +99,7 @@ describe('並び替えの選択肢', () => {
 });
 
 describe('作品データ', () => {
+  it('公開作品IDが重複しない',()=>{const ids=images.filter(x=>x.visible!==false).map(workId);expect(new Set(ids).size).toBe(ids.length);});
   it('評価下位50%の取り込みVALORANT動画は非表示で保持する', () => {
     const hiddenIds = new Set(["oe8jBlS6ojk","0oLw64DxEww","1eNG96G7AEE","46a0f7dNVW4","471RvqnX2b0","5vqrKEoRYUI","7w6fo0I36LI","89-XDPmumUE","8fKkBfd_St0","Bx_StGqEbps","EWMlL4fZrDA","G0v9xTi48Gs","HiuCIyQBTuA","O52Jtotu4i8","bT70Au5LD6I","fJZP_eAKJvo","ooJdHWZ3KyU","qPOMfYDTVBg","u5yhldgN1i4","vU79pWsoA-I","wnhM3KOPWHM","it45ShfTm4M"]);
     for (const work of images) {
