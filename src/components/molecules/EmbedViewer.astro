@@ -6,6 +6,7 @@
 // 上端に「全画面を終える」と「新しいタブで開く」、下端（親指の届く位置）に前後の矢印と位置を置く。
 // 閉じるボタン・Escape・端末の「戻る」で閉じる（開くときに履歴を 1 つ積む）。
 import IconButton from "../atoms/IconButton.astro";
+import ReactionActions from "./ReactionActions.astro";
 import LinkButton from "../atoms/LinkButton.astro";
 import "./work-caption.css";
 
@@ -49,6 +50,7 @@ const { id, closeLabel, prevLabel, nextLabel, openLabel, positionLabel } = Astro
     ></iframe>
   </div>
   <div class="viewer__caption work-caption" data-viewer-caption hidden></div>
+  <ReactionActions />
   <div class="viewer__bar viewer__bar--nav">
     <IconButton icon="chevronLeft" label={prevLabel} data-viewer-prev />
     <span class="viewer__position" data-viewer-position aria-live="polite"></span>
@@ -139,8 +141,10 @@ const { id, closeLabel, prevLabel, nextLabel, openLabel, positionLabel } = Astro
 
 <script>
   import { renderWorkCaption, type WorkCaption } from "./work-caption";
+  import {bindReactionTarget} from "../../lib/reactions-client";
 
   interface ViewerItem {
+    workId?: string;
     url: string;
     title: string;
     poster?: string;
@@ -190,6 +194,7 @@ const { id, closeLabel, prevLabel, nextLabel, openLabel, positionLabel } = Astro
       else poster.removeAttribute("src");
       title.textContent = item.title;
       renderWorkCaption(caption, item.caption);
+      bindReactionTarget(viewer,item.workId);
       openLink.href = item.openUrl || item.url;
       if (item.color) {
         viewer.style.setProperty("--viewer-accent", item.color);

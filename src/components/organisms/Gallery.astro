@@ -3,6 +3,8 @@
 // 見た目の部品は atoms / molecules を組み合わせ、文言（日本語）はここで渡す。
 import CoverButton from "../atoms/CoverButton.astro";
 import Tile from "../atoms/Tile.astro";
+import ReactionActions from "../molecules/ReactionActions.astro";
+import IconButton from "../atoms/IconButton.astro";
 import EmbedFrame from "../molecules/EmbedFrame.astro";
 import EmbedViewer from "../molecules/EmbedViewer.astro";
 import Lightbox from "../molecules/Lightbox.astro";
@@ -49,6 +51,8 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
       removeLabel="{label} を解除"
     />
     <SingleSelect id="sort-select" options={SORT_OPTIONS} value={DEFAULT_SORT} label="並び替え" />
+    <IconButton icon="heart" label="いいねした作品のみ" aria-pressed="false" data-reaction-filter="like" variant="ghost"/>
+    <IconButton icon="star" label="お気に入りのみ" aria-pressed="false" data-reaction-filter="favorite" variant="ghost"/>
   </div>
 
   <div id="gallery" class="gallery-grid" data-lightbox-id={LIGHTBOX_ID} data-viewer-id={VIEWER_ID}>
@@ -70,6 +74,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
           <div
             class="gallery-item"
             data-index={index}
+            data-work-id={entry.workId}
             data-title={title}
             data-date={date}
             data-tags={tags.join(",")}
@@ -108,6 +113,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
                 </>
               )}
             </Tile>
+            <ReactionActions workId={entry.workId} variant="tile" />
           </div>
         );
       })
@@ -156,6 +162,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
     position: relative;
   }
   .gallery-item {
+    position: relative;
     display: block;
     width: 100%;
     grid-column: span min(var(--item-span), var(--gallery-columns));
@@ -192,6 +199,8 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
   import { GALLERY_READY_EVENT, isNarrowLayout } from "../../lib/gallery-grid";
   import { layoutMasonry, type Placement } from "../../lib/masonry";
   import { readWorkCaption } from "../molecules/work-caption";
+  import {hasReaction} from "../../lib/reactions-client";
+  import type {ReactionKind} from "../../lib/reactions";
 
   interface Entry extends SortableItem {
     el: HTMLElement;
@@ -224,6 +233,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
   let lastShown: Entry[] = [];
 
   // 表示状態はここだけに持ち、変更後は必ず layout() で DOM に反映する
+  const reactionFilters = new Set<ReactionKind>();
   const state: { selectedTags: string[]; sort: SortKey } = {
     selectedTags: [],
     sort: DEFAULT_SORT,
@@ -235,7 +245,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
 
   /** 表示するアイテムを並び順どおりに最短列へ詰め、各アイテムの位置を返す */
   function layout(): { shown: Entry[]; placements: Placement[] } {
-    const shown = sortItems(entries, state.sort).filter((e) => matchesAllTags(e.tags, state.selectedTags));
+    const shown = sortItems(entries, state.sort).filter((e) => matchesAllTags(e.tags, state.selectedTags) && [...reactionFilters].every(kind=>hasReaction(e.el.dataset.workId??"",kind)));
     const shownSet = new Set(shown);
     const columns = gridVar("--gallery-columns");
     const narrow = isNarrowLayout(columns);
@@ -296,6 +306,12 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
   }
 
   // --- 操作 -----------------------------------------------------------------------
+  document.querySelectorAll<HTMLButtonElement>("[data-reaction-filter]").forEach(button=>button.addEventListener("click",()=>{
+    const kind=button.dataset.reactionFilter as ReactionKind;
+    if(reactionFilters.has(kind))reactionFilters.delete(kind);else reactionFilters.add(kind);
+    button.setAttribute("aria-pressed",String(reactionFilters.has(kind)));layout();
+  }));
+  document.addEventListener("gallery-reactions-change",()=>{if(reactionFilters.size)layout();});
   tagFilter.addEventListener("multiselect-change", (e) => {
     state.selectedTags = (e as CustomEvent<{ values: string[] }>).detail.values;
     layout();
@@ -319,6 +335,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
       return t ? [{ el, t }] : [];
     });
     const items = triggers.map(({ el, t }) => ({
+      workId: el.dataset.workId,
       src: t.dataset.full ?? "",
       alt: t.dataset.alt ?? "",
       caption: readWorkCaption(el.dataset.caption),
@@ -341,6 +358,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
       if (entry.el.dataset.type === "site") {
         const embed = entry.el.querySelector<HTMLElement>("[data-embed]")!;
         return {
+          workId: entry.el.dataset.workId,
           url: embed.dataset.url ?? "",
           openUrl: embed.dataset.url ?? "",
           title: embed.dataset.title ?? "",
@@ -352,6 +370,7 @@ const captionOf = (entry: (typeof entries)[number]): WorkCaption => {
       const video = entry.el.querySelector<HTMLElement>("[data-video]")!;
       const poster = video.querySelector<HTMLImageElement>("[data-video-thumbnail]");
       return {
+        workId: entry.el.dataset.workId,
         url: video.dataset.url ?? "",
         openUrl: video.dataset.externalUrl ?? "",
         title: video.dataset.title ?? "",

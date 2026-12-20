@@ -221,3 +221,6 @@
 
 ## リモートCIの実行制限（2026-12-08）
 共通正本: [WebPatternLab docs/RULES.md](https://github.com/emar27181/web-pattern-lab/blob/develop/docs/RULES.md)。ローカル・AI実行環境で関連検証を行い、GitHub Actionsの重い検査はmain向け非DraftリリースPRのみに限定する。develop/featureのpush・開発PR・確認専用Draftでは実行しない。Ready for review後、最新head SHAの必須ジョブが実際にsuccessになったことを確認してからmainへマージする（skipped/cancelledは合格ではない）。必須安全ゲート・明示承認されたデプロイ処理は維持し、テスト自体を削除しない。未検証は明記する。
+
+## 反応機能（2026-12-20）
+- docs/REACTIONS.md を正本に、各作品のハートと星は独立したローカル真偽値。公開集計を偽装しない。将来DBで認証済みユーザー・作品・種別の一意性を強制する。作品IDを変えない。

@@ -1,0 +1,22 @@
+---
+import IconButton from "../atoms/IconButton.astro";
+interface Props {workId?:string; variant?: "tile"|"detail"}
+const {workId,variant="detail"}=Astro.props;
+---
+<div class:list={["reaction-actions",variant==="tile"&&"reaction-actions--tile"]} data-reactions data-work-id={workId} hidden={!workId}>
+ <IconButton icon="heart" label="いいね（端末内）" aria-pressed="false" data-reaction="like" variant="ghost"/>
+ <IconButton icon="star" label="お気に入り（端末内）" aria-pressed="false" data-reaction="favorite" variant="ghost"/>
+ <span data-reaction-status role="status" class="reaction-actions__status"></span>
+</div>
+<style>
+.reaction-actions {display:flex;align-items:center;justify-content:center;gap:var(--space-2);color:var(--color-text);background:var(--color-surface);border-radius:var(--radius-card);flex-shrink:0}
+.reaction-actions[hidden]{display:none}
+.reaction-actions--tile{position:absolute;right:var(--space-4);bottom:var(--space-4);z-index:1}
+.reaction-actions :global(button[aria-pressed=true] svg){fill:currentColor}
+.reaction-actions__status:empty{display:none}
+.reaction-actions__status{font-size:var(--font-size-caption);max-width:var(--layout-control-width)}
+</style>
+<script>
+import {initReactions} from "../../lib/reactions-client";
+initReactions();
+</script>

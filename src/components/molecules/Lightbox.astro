@@ -4,6 +4,7 @@
 // 左右のスワイプ・説明の左右の矢印ボタン・←→キーで前後の画像に移る（items の順。端では止まる）。
 // caption（説明・リンク・作成日・タグ）は画像の下に出す（work-caption.ts）。
 import IconButton from "../atoms/IconButton.astro";
+import ReactionActions from "./ReactionActions.astro";
 import "./work-caption.css";
 
 interface Props {
@@ -29,6 +30,7 @@ const { id, closeLabel, prevLabel, nextLabel } = Astro.props;
         <IconButton icon="chevronRight" variant="media" label={nextLabel} data-lightbox-next />
       </div>
     </div>
+    <ReactionActions />
   </figure>
   <div class="lightbox__close">
     <IconButton icon="close" label={closeLabel} data-lightbox-close />
@@ -130,8 +132,10 @@ const { id, closeLabel, prevLabel, nextLabel } = Astro.props;
 
 <script>
   import { renderWorkCaption, type WorkCaption } from "./work-caption";
+  import {bindReactionTarget} from "../../lib/reactions-client";
 
   interface LightboxItem {
+    workId?: string;
     src: string;
     alt: string;
     caption?: WorkCaption;
@@ -181,6 +185,7 @@ const { id, closeLabel, prevLabel, nextLabel } = Astro.props;
         if (neighbor) new Image().src = neighbor.src;
       }
       renderWorkCaption(captionEl, item.caption);
+      bindReactionTarget(lightbox,item.workId);
       prev.disabled = index === 0;
       next.disabled = index === items.length - 1;
     };

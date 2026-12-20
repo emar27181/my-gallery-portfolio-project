@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import sharp from 'sharp';
 import { images, type ImageData, type ImageWork, type SiteWork, type VideoWork } from '../data/image';
+import { workId } from './work-id';
 import { SITE_FRAME, SITE_SPAN, VIDEO_SPAN } from './gallery-grid';
 
 /** 作品の画像（image.ts の src）と、Web サイトの画面写真（image.ts の poster）の置き場所 */
@@ -29,6 +30,7 @@ const YOUTUBE_THUMB = { width: 1280, height: 720 };
 export type GalleryEntry = ImageData & {
   /** image.ts 上の位置（カスタム順） */
   index: number;
+  workId: string;
   width: number;
   height: number;
   /** 何列ぶんの幅を使うか */
@@ -68,12 +70,12 @@ async function optimize(dir: string, file: string) {
 }
 
 async function prepareImage(image: ImageWork, index: number): Promise<GalleryEntry> {
-  return { ...image, index, span: 1, ...(await optimize(GALLERY_DIR, image.src)) };
+  return { ...image, workId: workId(image), index, span: 1, ...(await optimize(GALLERY_DIR, image.src)) };
 }
 
 /** 枠は SITE_FRAME で固定し、画面写真は枠いっぱいに敷く（寸法は枠のものを使う） */
 async function prepareSite(site: SiteWork, index: number): Promise<GalleryEntry> {
-  const entry = { ...site, index, ...SITE_FRAME, span: SITE_SPAN };
+  const entry = { ...site, workId: workId(site), index, ...SITE_FRAME, span: SITE_SPAN };
   if (!site.poster) return entry;
   const { thumb, full, color } = await optimize(SITES_DIR, site.poster);
   return { ...entry, thumb, full, color };
@@ -83,6 +85,7 @@ function prepareVideo(video: VideoWork, index: number): GalleryEntry {
   const base = `https://img.youtube.com/vi/${video.videoId}`;
   return {
     ...video,
+    workId: workId(video),
     index,
     ...YOUTUBE_THUMB,
     span: VIDEO_SPAN,

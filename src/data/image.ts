@@ -1,4 +1,6 @@
 interface WorkBase {
+  /** Stable identity; never change after publication. */
+  id?: string;
   alt: string;
   title: string;
   tags: string[];
